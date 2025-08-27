@@ -1,0 +1,39 @@
+  <%= turbo_frame_tag dom_id(item) do %>
+  <%= form_with model: item, url: item_path(item), method: :patch, data: { turbo_frame: dom_id(item), turbo: true } do |form| %>
+    <div class="flex gap-2">
+      <%= image_tag item.component1&.image_url, class: 'w-4 w-4' %>
+      +
+      <%= image_tag item.component2&.image_url, class: 'w-4 w-4' %>
+      =
+      <%= image_tag item.image_url, class: 'w-4 w-4' %>
+    </div>
+    <div class="flex gap-4">
+      <div>
+        <p class="font-medium mb-1">Component 1:</p>
+        <div class="grid grid-cols-6 gap-2">
+          <% components.each do |component| %>
+            <label class="cursor-pointer border rounded flex flex-col items-center hover:bg-gray-100 <%= 'ring-2 ring-blue-500' if item.component1_id == component.id %>">
+              <%= radio_button_tag "item[component1_id]", component.id, item.component1_id == component.id,
+                  class: "hidden",
+                  onchange: "this.form.requestSubmit()" %>
+              <%= image_tag component.image_url, class: "w-6 h-6" %>
+            </label>
+          <% end %>
+        </div>
+      </div>
+      <div>
+        <p class="font-medium mb-1">Component 2:</p>
+        <div class="grid grid-cols-6 gap-2">
+          <% components.each do |component| %>
+            <label class="cursor-pointer border rounded flex flex-col items-center hover:bg-gray-100 <%= 'ring-2 ring-blue-500' if item.component2_id == component.id %>">
+              <%= radio_button_tag "item[component2_id]", component.id, item.component2_id == component.id,
+                  class: "hidden",
+                  onchange: "this.form.requestSubmit()" %>
+              <%= image_tag component.image_url, class: "w-6 h-6" %>
+            </label>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+<% end %>

@@ -1,0 +1,34 @@
+<h1 class="text-3xl font-bold mb-6">Manage Compositions</h1>
+
+<% @compositions.each do |composition| %>
+  <div class="mb-10 border rounded p-4 shadow" id="<%= dom_id(composition) %>">
+    <h2 class="text-xl font-semibold mb-2">
+      <%= form_with model: composition, url: composition_path(composition), method: :patch, data: { controller: 'form', form_target: 'form' } do |f| %>
+        <%= f.text_field :name, value: composition.name, data: { action: "change->form#submit" } %>
+        <%= f.text_field :rating, value: composition.rating, data: { action: "change->form#submit" } %>
+      <% end %>
+
+      <h3 class="font-semibold mt-4">Items:</h3>
+      <ul>
+        <% composition.composition_items.each do |ci| %>
+          <%= turbo_frame_tag dom_id(ci) do %>
+            <li class="flex items-center space-x-3 mb-2">
+              <%= ci.item.name %>
+
+              <%= form_with model: ci, url: composition_composition_item_path(composition, ci), method: :patch, data: { controller: 'form', form_target: 'form' } do |f| %>
+                <label class="ml-2 cursor-pointer">
+                  Core: 
+                  <%= f.check_box :core, checked: ci.core, data: { action: "change->form#submit" } %>
+                </label>
+              <% end %>
+
+              <%= button_to "Remove", composition_composition_item_path(composition, ci), method: :delete, form: { data: { turbo_confirm: "Remove this item?" } }, class: "ml-4 text-red-600" %>
+            </li>
+          <% end %>
+        <% end %>
+      </ul>
+
+      <h3 class="font-semibold mt-4">Add Item:</h3>
+      <%= render 'composition_add_item_form', composition: composition %>
+    </div>
+  <% end %>

@@ -1,0 +1,55 @@
+<div class="text-gray-100 flex flex-col w-full">
+  <header class="py-8 text-center text-4xl font-bold tracking-wide">
+    Slammable.<span class="text-indigo-400">IO</span>
+  </header>
+
+  <main class="flex flex-1 w-full mx-auto px-6 gap-12">
+    <!-- Left side: Components to add -->
+    <section class="w-1/3 bg-gray-800 rounded-lg p-6 shadow-lg overflow-auto">
+      <h2 class="text-xl font-semibold mb-4">Starting Items</h2>
+      <ul class="grid grid-cols-2 gap-4">
+        <% @components.each do |component| %>
+          <li>
+            <%= form_with url: add_component_home_index_path, method: :post, data: { turbo_frame: "starting_items" } do %>
+              <%= hidden_field_tag :name, component.name %>
+              <button type="submit"
+                      class="w-full py-2 px-4 bg-indigo-600 hover:bg-indigo-700 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 transition flex items-center justify-center gap-2">
+                <%= image_tag component.image_url, class: "w-6 h-6" %>
+                <span><%= component.name %></span>
+              </button>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+
+ <section class="w-2/3 bg-gray-800 rounded-lg p-6 shadow-lg overflow-auto">
+ <%= button_to "Clear All", clear_components_home_index_path,
+    method: :delete,
+    form: { data: { turbo_frame: "starting_items" } },
+    class: "mb-4 px-4 py-2 bg-red-600 hover:bg-red-700 rounded text-white" %>
+
+  <%= turbo_frame_tag "starting_items" do %>
+    <h2 class="text-xl font-semibold mb-4">Selected Starting Items</h2>
+    <ul class="space-y-3">
+      <% (@starting_items || []).each do |name| %>
+        <li class="p-3 bg-gray-700 rounded-md hover:bg-gray-600 cursor-pointer transition">
+          <%= name %>
+        </li>
+      <% end %>
+    </ul>
+
+  <h2 class="text-xl font-semibold mt-12 mb-4">Rated Compositions</h2>
+  <ul class="space-y-3">
+    <% @compositions.each do |comp| %>
+      <li class="p-3 bg-gray-700 rounded-md hover:bg-gray-600 cursor-pointer transition">
+        <%= comp.name %> — Score: <%= comp.score_with_components(@starting_items) %>
+      </li>
+        <% end %>
+
+    <% end %>
+  </ul>
+</section>
+
+  </main>
+</div>

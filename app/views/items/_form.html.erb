@@ -1,0 +1,25 @@
+<%= form_with(model: item, local: true) do |form| %>
+  <div class="field">
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div class="field">
+    <%= form.label :image_url %>
+    <%= form.text_field :image_url %>
+  </div>
+
+  <div class="field">
+    <%= form.label :component1_id, 'First Component' %>
+    <%= form.collection_select :component1_id, @components, :id, :name, prompt: 'Choose component' %>
+  </div>
+
+  <div class="field">
+    <%= form.label :component2_id, 'Second Component' %>
+    <%= form.collection_select :component2_id, @components, :id, :name, prompt: 'Choose component' %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit %>
+  </div>
+<% end %>

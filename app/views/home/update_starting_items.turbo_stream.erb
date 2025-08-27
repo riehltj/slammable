@@ -1,0 +1,21 @@
+<%= turbo_stream.replace "starting_items" do %>
+  <%= turbo_frame_tag "starting_items" do %>
+    <h2 class="text-xl font-semibold mb-4">Selected Starting Items</h2>
+    <ul class="space-y-3">
+      <% @starting_items.each do |name| %>
+        <li class="p-3 bg-gray-700 rounded-md hover:bg-gray-600 cursor-pointer transition">
+          <%= name %>
+        </li>
+      <% end %>
+    </ul>
+
+    <h2 class="text-xl font-semibold mt-12 mb-4">Rated Compositions</h2>
+    <ul class="space-y-3">
+      <% @compositions.each do |comp| %>
+        <li class="p-3 bg-gray-700 rounded-md hover:bg-gray-600 cursor-pointer transition">
+          <%= comp.name %> — Score: <%= comp.score_with_components(@starting_items) %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+<% end %>

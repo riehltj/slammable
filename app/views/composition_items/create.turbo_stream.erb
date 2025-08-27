@@ -1,0 +1,7 @@
+<%= turbo_stream.replace dom_id(@composition, :add_item) do %>
+  <%= render partial: "composition_add_item_form", locals: { composition: @composition, all_items: @all_items } %>
+<% end %>
+
+<%= turbo_stream.append dom_id(@composition) do %>
+  <%= render partial: "composition_item", locals: { ci: @composition.composition_items.last } %>
+<% end %>

@@ -1,0 +1,3 @@
+<%= turbo_stream.replace dom_id(@composition_item) do %>
+  <%= render partial: "composition_item", locals: { ci: @composition_item } %>
+<% end %>
